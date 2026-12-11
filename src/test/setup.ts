@@ -21,3 +21,6 @@ class MockIntersectionObserver {
 }
 
 globalThis.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver
+
+// jsdom doesn't implement scrolling; ScrollRestoration calls it on every navigation.
+window.scrollTo = (() => {}) as typeof window.scrollTo

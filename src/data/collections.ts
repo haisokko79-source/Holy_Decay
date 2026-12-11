@@ -3,7 +3,12 @@ export type Category = 'shirt' | 'accessories' | 'limited'
 export interface Collection {
   id: string
   category: Category
-  image: string
+  /**
+   * Product photos, paths relative to /images/. The first is the cover shown on cards;
+   * the rest are the other angles shown in the product page gallery.
+   * Suggested home for real photos: public/images/products/<id>/01.jpg, 02.jpg, ...
+   */
+  images: string[]
   alt: string
   badge: string
   title: string
@@ -22,16 +27,23 @@ const priceFormat = new Intl.NumberFormat('en-US', {
 
 export const formatPrice = (amount: number) => priceFormat.format(amount)
 
+// TODO: แทนด้วยรูปสินค้าจริงแต่ละมุม — stand-in angles so the gallery can be tried out.
+const placeholderAngles = ['art-of-fashion-02.avif', 'art-of-fashion-03.avif']
+
 export const collections: Collection[] = [
-  { id: 'urban-edge', category: 'shirt', image: 'urban-edge.avif', alt: 'Urban Edge Shirt Collection', badge: 'New Arrival', title: 'Urban Edge', subtitle: 'Shirt Collection', priceFrom: 299 },
-  { id: 'midnight-luxe', category: 'limited', image: 'midnight-luxe.avif', alt: 'Midnight Luxe Limited Edition', badge: 'Limited', title: 'Midnight Luxe', subtitle: 'Exclusive Drop', priceFrom: 899 },
-  { id: 'neo-classic', category: 'shirt', image: 'neo-classic.avif', alt: 'Neo Classic Essential Shirts', badge: 'Bestseller', title: 'Neo Classic', subtitle: 'Essential Shirts', priceFrom: 399 },
-  { id: 'accent-pieces', category: 'accessories', image: 'accent-pieces.avif', alt: 'Accent Pieces Accessories', badge: 'Trending', title: 'Accent Pieces', subtitle: 'Accessories', priceFrom: 149 },
-  { id: 'spring-bloom', category: 'shirt', image: 'spring-bloom.avif', alt: 'Spring Bloom Spring Shirts', badge: 'Pre-Order', title: 'Spring Bloom', subtitle: 'Spring Shirts', priceFrom: 249 },
-  { id: 'street-rebel', category: 'shirt', image: 'street-rebel.avif', alt: 'Street Rebel Streetwear Shirts', badge: 'Hot', title: 'Street Rebel', subtitle: 'Streetwear Shirts', priceFrom: 199 },
-  { id: 'avant-garde', category: 'limited', image: 'avant-garde.avif', alt: 'Avant Garde Art Meets Fashion', badge: 'Exclusive', title: 'Avant Garde', subtitle: 'Art Meets Fashion', priceFrom: 1299 },
-  { id: 'minimal-chic', category: 'accessories', image: 'minimal-chic.avif', alt: 'Minimal Chic Timeless Accessories', badge: 'Essentials', title: 'Minimal Chic', subtitle: 'Timeless Accessories', priceFrom: 89 },
+  { id: 'urban-edge', category: 'shirt', images: ['urban-edge.avif', ...placeholderAngles], alt: 'Urban Edge Shirt Collection', badge: 'New Arrival', title: 'Urban Edge', subtitle: 'Shirt Collection', priceFrom: 299 },
+  { id: 'midnight-luxe', category: 'limited', images: ['midnight-luxe.avif', ...placeholderAngles], alt: 'Midnight Luxe Limited Edition', badge: 'Limited', title: 'Midnight Luxe', subtitle: 'Exclusive Drop', priceFrom: 899 },
+  { id: 'neo-classic', category: 'shirt', images: ['neo-classic.avif', ...placeholderAngles], alt: 'Neo Classic Essential Shirts', badge: 'Bestseller', title: 'Neo Classic', subtitle: 'Essential Shirts', priceFrom: 399 },
+  { id: 'accent-pieces', category: 'accessories', images: ['accent-pieces.avif', ...placeholderAngles], alt: 'Accent Pieces Accessories', badge: 'Trending', title: 'Accent Pieces', subtitle: 'Accessories', priceFrom: 149 },
+  { id: 'spring-bloom', category: 'shirt', images: ['spring-bloom.avif', ...placeholderAngles], alt: 'Spring Bloom Spring Shirts', badge: 'Pre-Order', title: 'Spring Bloom', subtitle: 'Spring Shirts', priceFrom: 249 },
+  { id: 'street-rebel', category: 'shirt', images: ['street-rebel.avif', ...placeholderAngles], alt: 'Street Rebel Streetwear Shirts', badge: 'Hot', title: 'Street Rebel', subtitle: 'Streetwear Shirts', priceFrom: 199 },
+  { id: 'avant-garde', category: 'limited', images: ['avant-garde.avif', ...placeholderAngles], alt: 'Avant Garde Art Meets Fashion', badge: 'Exclusive', title: 'Avant Garde', subtitle: 'Art Meets Fashion', priceFrom: 1299 },
+  { id: 'minimal-chic', category: 'accessories', images: ['minimal-chic.avif', ...placeholderAngles], alt: 'Minimal Chic Timeless Accessories', badge: 'Essentials', title: 'Minimal Chic', subtitle: 'Timeless Accessories', priceFrom: 89 },
 ]
+
+export const getCollection = (id: string | undefined) => collections.find((c) => c.id === id)
+
+export const imageUrl = (path: string) => `/images/${path}`
 
 export const categoryTabs: { key: 'all' | Category; label: string }[] = [
   { key: 'all', label: 'All' },

@@ -5,6 +5,7 @@ import { Contact } from '../components/home/Contact'
 import { Hero } from '../components/home/Hero'
 import { Footer } from '../components/layout/Footer'
 import { collections, formatPrice, heroSlides } from '../data/collections'
+import { renderInRouter } from './renderRoute'
 
 describe('formatPrice', () => {
   it('formats whole amounts with a thousands separator', () => {
@@ -15,13 +16,19 @@ describe('formatPrice', () => {
 
 describe('Collections', () => {
   it('shows every collection with its price under "All"', () => {
-    render(<Collections />)
+    renderInRouter(<Collections />)
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(collections.length)
     expect(screen.getByText('From $1,299')).toBeInTheDocument()
   })
 
+  it('links each card to its product page', () => {
+    renderInRouter(<Collections />)
+    const card = screen.getByRole('link', { name: /Urban Edge/ })
+    expect(card).toHaveAttribute('href', '/product/urban-edge')
+  })
+
   it('filters by category tab', () => {
-    render(<Collections />)
+    renderInRouter(<Collections />)
     fireEvent.click(screen.getByRole('button', { name: 'Shirt' }))
     const titles = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     const expected = collections.filter((c) => c.category === 'shirt').map((c) => c.title)

@@ -1,35 +1,33 @@
 import { useState } from 'react'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { navItems } from './data/collections'
 import { useScrollSpy } from './hooks/useScrollSpy'
 import { useSmoothAnchors } from './hooks/useSmoothAnchors'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
-import { Hero } from './components/home/Hero'
-import { Collections } from './components/home/Collections'
-import { Featured } from './components/home/Featured'
-import { Contact } from './components/home/Contact'
 
 const sectionIds = navItems.map((n) => n.id)
 
+/** Shared page frame: navbar, the current route's page, footer. */
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
   const { scrolled, active } = useScrollSpy(sectionIds)
   useSmoothAnchors()
 
   return (
     <>
       <Navbar
-        scrolled={scrolled}
-        active={active}
+        scrolled={scrolled || pathname !== '/'}
+        active={pathname === '/' ? active : ''}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((o) => !o)}
         onCloseMenu={() => setMenuOpen(false)}
       />
-      <Hero />
-      <Collections />
-      <Featured />
-      <Contact />
+      <Outlet />
       <Footer />
+      {/* New pages open at the top (or at their #section); Back returns to where you were. */}
+      <ScrollRestoration />
     </>
   )
 }
