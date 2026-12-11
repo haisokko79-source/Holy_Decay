@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { categoryTabs, collections, type Category } from '../../data/collections'
+import { categoryTabs, collections, formatPrice, type Category } from '../../data/collections'
 
 export function Collections() {
   const [category, setCategory] = useState<'all' | Category>('all')
@@ -29,13 +29,13 @@ export function Collections() {
         {visible.map((item) => (
           <div className="collection-card" key={`${category}-${item.id}`}>
             <div className="collection-thumbnail">
-              <img src={`/images/${item.image}`} alt={item.alt} />
+              <img src={`/images/${item.image}`} alt={item.alt} loading="lazy" decoding="async" />
             </div>
             <div className="card-content">
               <span className="card-badge">{item.badge}</span>
               <h3 className="card-title">{item.title}</h3>
               <p className="card-subtitle">{item.subtitle}</p>
-              <p className="card-price">{item.price}</p>
+              <p className="card-price">From {formatPrice(item.priceFrom)}</p>
             </div>
           </div>
         ))}

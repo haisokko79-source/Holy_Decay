@@ -47,17 +47,26 @@ export function Hero() {
             >
               {heroSlides.map((slide, i) => (
                 <div key={slide.image} className={`carousel-slide${i === current ? ' active' : ''}`}>
-                  <img src={`/images/${slide.image}`} alt={slide.alt} />
+                  <img
+                    src={`/images/${slide.image}`}
+                    alt={slide.alt}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                  />
                 </div>
               ))}
               <div className="carousel-overlay"></div>
               <div className="carousel-indicators">
                 {heroSlides.map((slide, i) => (
-                  <span
+                  <button
                     key={slide.image}
+                    type="button"
                     className={`indicator${i === current ? ' active' : ''}`}
+                    aria-label={`Show slide ${i + 1} of ${heroSlides.length}`}
+                    aria-current={i === current ? 'true' : undefined}
                     onClick={() => setCurrent(i)}
-                  ></span>
+                  ></button>
                 ))}
               </div>
             </div>

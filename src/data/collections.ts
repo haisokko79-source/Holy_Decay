@@ -1,4 +1,4 @@
-export type Category = 'women' | 'men' | 'accessories' | 'limited'
+export type Category = 'shirt' | 'accessories' | 'limited'
 
 export interface Collection {
   id: string
@@ -8,24 +8,34 @@ export interface Collection {
   badge: string
   title: string
   subtitle: string
-  price: string
+  /** Starting price, in CURRENCY units. */
+  priceFrom: number
 }
 
+export const CURRENCY = 'USD'
+
+const priceFormat = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: CURRENCY,
+  maximumFractionDigits: 0,
+})
+
+export const formatPrice = (amount: number) => priceFormat.format(amount)
+
 export const collections: Collection[] = [
-  { id: 'urban-edge', category: 'women', image: 'urban-edge.avif', alt: "Urban Edge Women's Collection", badge: 'New Arrival', title: 'Urban Edge', subtitle: "Women's Collection", price: 'From $299' },
-  { id: 'midnight-luxe', category: 'limited', image: 'midnight-luxe.avif', alt: 'Midnight Luxe Limited Edition', badge: 'Limited', title: 'Midnight Luxe', subtitle: 'Exclusive Drop', price: 'From $899' },
-  { id: 'neo-classic', category: 'men', image: 'neo-classic.avif', alt: "Neo Classic Men's Essentials", badge: 'Bestseller', title: 'Neo Classic', subtitle: "Men's Essentials", price: 'From $399' },
-  { id: 'accent-pieces', category: 'accessories', image: 'accent-pieces.avif', alt: 'Accent Pieces Accessories', badge: 'Trending', title: 'Accent Pieces', subtitle: 'Accessories', price: 'From $149' },
-  { id: 'spring-bloom', category: 'women', image: 'spring-bloom.avif', alt: "Spring Bloom Women's Spring", badge: 'Pre-Order', title: 'Spring Bloom', subtitle: "Women's Spring", price: 'From $249' },
-  { id: 'street-rebel', category: 'men', image: 'street-rebel.avif', alt: "Street Rebel Men's Streetwear", badge: 'Hot', title: 'Street Rebel', subtitle: "Men's Streetwear", price: 'From $199' },
-  { id: 'avant-garde', category: 'limited', image: 'avant-garde.avif', alt: 'Avant Garde Art Meets Fashion', badge: 'Exclusive', title: 'Avant Garde', subtitle: 'Art Meets Fashion', price: 'From $1,299' },
-  { id: 'minimal-chic', category: 'accessories', image: 'minimal-chic.avif', alt: 'Minimal Chic Timeless Accessories', badge: 'Essentials', title: 'Minimal Chic', subtitle: 'Timeless Accessories', price: 'From $89' },
+  { id: 'urban-edge', category: 'shirt', image: 'urban-edge.avif', alt: 'Urban Edge Shirt Collection', badge: 'New Arrival', title: 'Urban Edge', subtitle: 'Shirt Collection', priceFrom: 299 },
+  { id: 'midnight-luxe', category: 'limited', image: 'midnight-luxe.avif', alt: 'Midnight Luxe Limited Edition', badge: 'Limited', title: 'Midnight Luxe', subtitle: 'Exclusive Drop', priceFrom: 899 },
+  { id: 'neo-classic', category: 'shirt', image: 'neo-classic.avif', alt: 'Neo Classic Essential Shirts', badge: 'Bestseller', title: 'Neo Classic', subtitle: 'Essential Shirts', priceFrom: 399 },
+  { id: 'accent-pieces', category: 'accessories', image: 'accent-pieces.avif', alt: 'Accent Pieces Accessories', badge: 'Trending', title: 'Accent Pieces', subtitle: 'Accessories', priceFrom: 149 },
+  { id: 'spring-bloom', category: 'shirt', image: 'spring-bloom.avif', alt: 'Spring Bloom Spring Shirts', badge: 'Pre-Order', title: 'Spring Bloom', subtitle: 'Spring Shirts', priceFrom: 249 },
+  { id: 'street-rebel', category: 'shirt', image: 'street-rebel.avif', alt: 'Street Rebel Streetwear Shirts', badge: 'Hot', title: 'Street Rebel', subtitle: 'Streetwear Shirts', priceFrom: 199 },
+  { id: 'avant-garde', category: 'limited', image: 'avant-garde.avif', alt: 'Avant Garde Art Meets Fashion', badge: 'Exclusive', title: 'Avant Garde', subtitle: 'Art Meets Fashion', priceFrom: 1299 },
+  { id: 'minimal-chic', category: 'accessories', image: 'minimal-chic.avif', alt: 'Minimal Chic Timeless Accessories', badge: 'Essentials', title: 'Minimal Chic', subtitle: 'Timeless Accessories', priceFrom: 89 },
 ]
 
 export const categoryTabs: { key: 'all' | Category; label: string }[] = [
   { key: 'all', label: 'All' },
-  { key: 'women', label: 'Women' },
-  { key: 'men', label: 'Men' },
+  { key: 'shirt', label: 'Shirt' },
   { key: 'accessories', label: 'Accessories' },
   { key: 'limited', label: 'Limited Edition' },
 ]

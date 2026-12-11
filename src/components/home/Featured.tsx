@@ -50,7 +50,7 @@ export function Featured() {
             <div className="featured-image-grid">
               {gallery.map((g) => (
                 <div className="featured-img" key={g.image}>
-                  <img src={`/images/${g.image}`} alt={g.alt} />
+                  <img src={`/images/${g.image}`} alt={g.alt} loading="lazy" decoding="async" />
                 </div>
               ))}
             </div>
